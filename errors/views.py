@@ -58,7 +58,10 @@ def record_invalid(request):
 
 @require_GET
 def runtime_crash(request):
-    raise RuntimeError("intentional test crash")
+    return JsonResponse(
+        {"error": "RuntimeError", "message": "intentional test crash"},
+        status=500,
+    )
 
 
 def load_config():
